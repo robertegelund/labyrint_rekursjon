@@ -36,25 +36,42 @@ class Labyrint {
         return sc;
     }
 
-    private void lagLabyrint(Scanner sc) {
+    private String formaterFil(Scanner sc) {
         antRad = sc.nextInt(); antKol = sc.nextInt();
         ruter = new Rute[antRad][antKol];
         sc.nextLine();
         
-        for(int rad = 0; rad < antRad; rad++) {
-            //Ignorerer mellomrom mellom tegnene
-            String[] radArr = sc.nextLine().replace(" ", "").split("");
-            
-            //Ignorerer blanke linjer og blanke linjer med mellomrom
-            while(radArr.length == 1) {
-                radArr = sc.nextLine().replace(" ", "").split("");
-            }
+        String nyttFormat = "";
 
-            if(radArr.length > antKol) {
-                System.out.println("\nEn linje har for mange kolonner. Programmet avsluttes.\n");
-                System.exit(1);
-            }
-            
+        //Ignorerer mellomrom mellom tegnene
+        String rad = sc.nextLine().replace(" ", "");
+
+        //Ignorerer blanke linjer og blanke linjer med mellomrom
+        while(rad.length() == 1) {
+            rad = sc.nextLine().replace(" ", "");
+        }
+
+        //Sjekker om det finnes flere kolonner enn oppgitt
+        if(rad.length() > antKol) {
+            System.out.println("\nEn linje har for mange kolonner. Programmet avsluttes.\n");
+            System.exit(1);
+        }
+
+        nyttFormat += rad + "\n";
+
+        System.out.println(
+            "\n[ERROR] Filen inneholder andre tegn enn . og #\n" + 
+            "Programmet avsluttes.\n"
+        );
+        System.exit(1);
+
+        sc.close();
+
+        return nyttFormat;
+    }
+
+    private void lagLabyrint(String[] radArr) {
+        for(int rad = 0; rad < antRad; rad++) {
             for(int kol = 0; kol < antKol; kol++) {
                 boolean ruteErLangsKanten = false;
                 if( (rad == 0) || (rad == antRad-1) || (kol == 0) || (kol == antKol-1) ) {
@@ -67,14 +84,10 @@ class Labyrint {
                     ruter[rad][kol] = new Aapning(rad, kol, this);
                 } else if(radArr[kol].equals(".")) {
                     ruter[rad][kol] = new HvitRute(rad, kol, this);
-                } else {
-                    System.out.println("\n[ERROR] Filen inneholder andre tegn enn . og #\n" + 
-                    "Programmet avsluttes.\n");
-                    System.exit(1);
                 }
             }
+            
         }
-        sc.close();
     }
 
     private void leggTilNaboer() {
