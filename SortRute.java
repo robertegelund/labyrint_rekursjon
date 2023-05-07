@@ -1,0 +1,19 @@
+class SortRute extends Rute {
+
+    SortRute(int rad, int kol, Labyrint lab) {
+        super(rad, kol, lab);
+    }
+
+    @Override
+    public void finn(Rute fra) {
+        if(fra == null) {
+            System.out.println("Du kan ikke starte i en sort rute.");
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "#";
+    }
+
+}
