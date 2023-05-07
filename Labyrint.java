@@ -49,6 +49,11 @@ class Labyrint {
             while(radArr.length == 1) {
                 radArr = sc.nextLine().replace(" ", "").split("");
             }
+
+            if(radArr.length > antKol) {
+                System.out.println("\nEn linje har for mange kolonner. Programmet avsluttes.\n");
+                System.exit(1);
+            }
             
             for(int kol = 0; kol < antKol; kol++) {
                 boolean ruteErLangsKanten = false;
