@@ -44,6 +44,10 @@ class Labyrint {
         for(int rad = 0; rad < antRad; rad++) {
             String[] radArr = sc.nextLine().replace(" ", "").split("");
             
+            while(radArr.length == 1) {
+                radArr = sc.nextLine().replace(" ", "").split("");
+            }
+            
             for(int kol = 0; kol < antKol; kol++) {
                 boolean ruteErLangsKanten = false;
                 if( (rad == 0) || (rad == antRad-1) || (kol == 0) || (kol == antKol-1) ) {
