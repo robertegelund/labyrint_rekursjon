@@ -45,7 +45,7 @@ class Labyrint {
             //Ignorerer mellomrom mellom tegnene
             String[] radArr = sc.nextLine().replace(" ", "").split("");
             
-            //Ignorerer blanke linjer
+            //Ignorerer blanke linjer og blanke linjer med mellomrom mellom tegnene
             while(radArr.length == 1) {
                 radArr = sc.nextLine().replace(" ", "").split("");
             }
@@ -62,6 +62,10 @@ class Labyrint {
                     ruter[rad][kol] = new Aapning(rad, kol, this);
                 } else if(radArr[kol].equals(".")) {
                     ruter[rad][kol] = new HvitRute(rad, kol, this);
+                } else {
+                    System.out.println("\n[ERROR] Filen inneholder andre tegn enn . og #\n" + 
+                    "Programmet avsluttes.\n");
+                    System.exit(1);
                 }
             }
         }
