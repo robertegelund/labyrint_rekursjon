@@ -45,7 +45,7 @@ class Labyrint {
             //Ignorerer mellomrom mellom tegnene
             String[] radArr = sc.nextLine().replace(" ", "").split("");
             
-            //Ignorerer blanke linjer og blanke linjer med mellomrom mellom tegnene
+            //Ignorerer blanke linjer og blanke linjer med mellomrom
             while(radArr.length == 1) {
                 radArr = sc.nextLine().replace(" ", "").split("");
             }
