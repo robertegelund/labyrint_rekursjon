@@ -11,8 +11,7 @@ class Labyrint {
         lagRutearray(sc);
         lagLabyrint(sc);
         leggTilNaboer();
-        System.out.println("\nSlik ser labyrinten ut:");
-        System.out.println(this);
+        System.out.println("\nSlik ser labyrinten ut:\n" + this);
     }
 
     public void finnUtVeiFra(int rad, int kol) {
