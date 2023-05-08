@@ -40,6 +40,7 @@ class Labyrint {
     private void lagRutearray(Scanner sc) {
         antRad = sc.nextInt(); antKol = sc.nextInt();
         ruter = new Rute[antRad][antKol];
+        //Hopper til neste linje
         sc.nextLine();
     }
 
