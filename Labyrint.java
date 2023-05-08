@@ -58,7 +58,7 @@ class Labyrint {
         //Ignorerer blanke linjer
         while(rad.length() == 0) rad = sc.nextLine();
 
-        //Sjekker om det finnes flere kolonner enn oppgitt i filen
+        //Sjekker om det finnes flere eller færre kolonner enn oppgitt i filen
         if(rad.length() > antKol || rad.length() < antKol) {
             System.out.println(
                 "\n[ERROR] Det finnes et annet antall kolonner enn oppgitt i filen. " + 
@@ -97,7 +97,7 @@ class Labyrint {
                 ruter[rad][kol] = new HvitRute(rad, kol, this);
             } else {
                 System.out.println(
-                    "\n[ERROR] En rad inneholder andre tegn enn . og #. Programmet avsluttes.\n"
+                    "\n[ERROR] Det finnes andre tegn enn . og #. Programmet avsluttes.\n"
                 );
                 System.exit(1);
             }
