@@ -6,7 +6,6 @@ import java.util.Scanner;
 class Labyrint {
     private int antRad, antKol;
     private Rute[][] ruter;
-    private List<Aapning> aapninger = new ArrayList<>();
 
     Labyrint(String filnavn) {
         Scanner sc = lesFil(filnavn);
@@ -94,9 +93,7 @@ class Labyrint {
             if(radArr[kol].equals("#")) {
                 ruter[rad][kol] = new SortRute(rad, kol, this);
             } else if(radArr[kol].equals(".") && ruteErLangsKanten) {
-                Aapning aapning = new Aapning(rad, kol, this);
-                ruter[rad][kol] = aapning;
-                aapninger.add(aapning);
+                ruter[rad][kol] = new Aapning(rad, kol, this);
             } else if(radArr[kol].equals(".")) {
                 ruter[rad][kol] = new HvitRute(rad, kol, this);
             } else {
@@ -122,16 +119,6 @@ class Labyrint {
         }
         return ruter[rad][kol];
     }
-
-    // protected String hentAlternativeAapninger(int rad, int kol) {
-    //     String strAapninger = "";
-    //     for(Aapning aapning : aapninger) {
-    //         if(aapning.rad != rad && aapning.kol != kol) {
-    //             strAapninger += "(" + aapning.rad + ", " + aapning.kol + ") ";
-    //         }
-    //     }
-    //     return strAapninger;
-    // }
 
     @Override
     public String toString() {
