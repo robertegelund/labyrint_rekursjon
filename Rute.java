@@ -9,5 +9,12 @@ abstract class Rute {
     }
 
     public abstract void finn(Rute fra);
+    
+    public void leggTilNaboer() {
+        nord = lab.hentRute(rad-1, kol);
+        soer = lab.hentRute(rad+1, kol);
+        vest = lab.hentRute(rad, kol-1);
+        oest = lab.hentRute(rad, kol+1);
+    }
 
 }

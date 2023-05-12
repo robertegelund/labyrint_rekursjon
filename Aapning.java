@@ -6,7 +6,12 @@ class Aapning extends HvitRute {
 
     @Override
     public void finn(Rute fra) {
-        System.out.println("(" + rad + ", " + kol + ")");
+        String koord = "(" + rad + ", " + kol + ")";
+        if(fra != null) {
+            System.out.println(koord);
+        } else {
+            System.out.println("Du gikk direkte til en åpning: " + koord);
+        }
     }
 
 }

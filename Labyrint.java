@@ -107,16 +107,12 @@ class Labyrint {
     private void leggTilNaboer() {
         for(int rad = 0; rad < antRad; rad++) {
             for(int kol = 0; kol < antKol; kol++) {
-                Rute rute = ruter[rad][kol];
-                rute.nord = hentRute(rad-1, kol);
-                rute.soer = hentRute(rad+1, kol);
-                rute.vest = hentRute(rad, kol-1);
-                rute.oest = hentRute(rad, kol+1);
+                ruter[rad][kol].leggTilNaboer();
             }
         }
     }
 
-    private Rute hentRute(int rad, int kol) {
+    public Rute hentRute(int rad, int kol) {
         try {
             return ruter[rad][kol];
         } catch(ArrayIndexOutOfBoundsException e) {
