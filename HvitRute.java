@@ -6,17 +6,12 @@ class HvitRute extends Rute {
 
     @Override
     protected void finn(Rute fra) {
-        if(fra == null) {
-            nord.finn(this); soer.finn(this); vest.finn(this); oest.finn(this);
-        } else if(fra == nord) {
-            oest.finn(this); vest.finn(this); soer.finn(this);
-        } else if(fra == soer) {
-            nord.finn(this); oest.finn(this); vest.finn(this);
-        } else if(fra == vest) {
-            nord.finn(this); oest.finn(this); soer.finn(this);
-        } else if(fra == oest) {
-            nord.finn(this); soer.finn(this); vest.finn(this);
-        }
+        /* 
+            Naboen til en hvit rute er aldri null, hvis ruta ikke er en aapning. 
+            Ergo vil fra == null gjoere at alle veier sjekkes, siden en nabo != null.
+        */
+        if(fra != nord) nord.finn(this); if(fra != oest) oest.finn(this);
+        if(fra != soer) soer.finn(this); if(fra != vest) vest.finn(this);
     }
 
     @Override
