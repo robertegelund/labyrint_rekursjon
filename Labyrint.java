@@ -67,7 +67,7 @@ class Labyrint {
             System.exit(1);
         }
         
-        //Ignorerer mellomrom mellom tegnene
+        //Ignorerer eventuelle mellomrom mellom tegnene
         rad = rad.replace(" ", "");
 
         return rad;
