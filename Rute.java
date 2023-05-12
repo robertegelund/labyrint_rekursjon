@@ -7,8 +7,6 @@ abstract class Rute {
         this.rad = rad; this.kol = kol;
         this.lab = lab;
     }
-
-    public abstract void finn(Rute fra);
     
     public void leggTilNaboer() {
         nord = lab.hentRute(rad-1, kol);
@@ -17,4 +15,6 @@ abstract class Rute {
         oest = lab.hentRute(rad, kol+1);
     }
 
+    public abstract void finn(Rute fra);
+    
 }
