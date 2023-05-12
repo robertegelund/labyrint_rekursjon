@@ -23,8 +23,13 @@ class Hovedprogram {
             try {
                 radInput = Integer.parseInt(nesteInputArr[0]);
                 kolInput = Integer.parseInt(nesteInputArr[1]);
-            } catch(NumberFormatException e) {
-                System.out.println("Du skrev inn bokstaver, men kan kun skrive inn tall. Proev igjen (-1 for aa avslutte):");
+            } catch(NumberFormatException numberException) {
+                if(nesteInput.length() != 0) {
+                    System.out.println("Du skrev inn bokstav(er), men kan kun skrive inn tall. Proev igjen: ");
+                }
+                nesteInput = sc.nextLine(); continue;
+            } catch(ArrayIndexOutOfBoundsException indexException) {
+                System.out.println("Du maa skrive inn <rad> <kollone>. Husk mellomrom. Proev igjen: ");
                 nesteInput = sc.nextLine(); continue;
             }
             System.out.println("\nAapning(er): ");        
