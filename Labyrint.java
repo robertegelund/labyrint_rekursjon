@@ -102,6 +102,13 @@ class Labyrint {
             }
         }
     }
+    
+    public Rute hentRute(int rad, int kol) {
+        if(rad < 0 || rad >= antRad || kol < 0 || kol >= antKol) {
+            return null;
+        }
+        return ruter[rad][kol];
+    }
 
     private void leggTilNaboer() {
         for(int rad = 0; rad < antRad; rad++) {
@@ -109,13 +116,6 @@ class Labyrint {
                 ruter[rad][kol].leggTilNaboer();
             }
         }
-    }
-
-    protected Rute hentRute(int rad, int kol) {
-        if(rad < 0 || rad >= antRad || kol < 0 || kol >= antKol) {
-            return null;
-        }
-        return ruter[rad][kol];
     }
 
     @Override
