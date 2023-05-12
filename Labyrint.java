@@ -112,12 +112,11 @@ class Labyrint {
         }
     }
 
-    public Rute hentRute(int rad, int kol) {
-        try {
-            return ruter[rad][kol];
-        } catch(ArrayIndexOutOfBoundsException e) {
+    protected Rute hentRute(int rad, int kol) {
+        if(rad < antRad || rad >= antRad || kol < antKol || kol >= antKol) {
             return null;
         }
+        return ruter[rad][kol];
     }
 
     @Override

@@ -5,7 +5,7 @@ class HvitRute extends Rute {
     }
 
     @Override
-    public void finn(Rute fra) {
+    protected void finn(Rute fra) {
         if(fra == null) {
             nord.finn(this); soer.finn(this); vest.finn(this); oest.finn(this);
         } else if(fra == nord) {

@@ -5,7 +5,7 @@ class Aapning extends HvitRute {
     }
 
     @Override
-    public void finn(Rute fra) {
+    protected void finn(Rute fra) {
         String koord = "(" + rad + ", " + kol + ")";
         if(fra != null) {
             System.out.println(koord);
