@@ -19,8 +19,14 @@ class Hovedprogram {
         String nesteInput = sc.nextLine();
         while(!nesteInput.equals("-1")) {
             String[] nesteInputArr = nesteInput.split(" ");
-            int radInput = Integer.parseInt(nesteInputArr[0]);
-            int kolInput = Integer.parseInt(nesteInputArr[1]);
+            int radInput = 0, kolInput = 0;
+            try {
+                radInput = Integer.parseInt(nesteInputArr[0]);
+                kolInput = Integer.parseInt(nesteInputArr[1]);
+            } catch(NumberFormatException e) {
+                System.out.println("Du skrev inn bokstaver, men kan kun skrive inn tall. Proev igjen (-1 for aa avslutte):");
+                nesteInput = sc.nextLine(); continue;
+            }
             System.out.println("\nAapning(er): ");        
             lab.finnUtVeiFra(radInput, kolInput);
             System.out.println("\nSkriv inn koordinatene <rad> <kolonne> til ruta du vil finne aapning fra (-1 for aa avslutte):");
