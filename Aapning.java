@@ -10,7 +10,7 @@ class Aapning extends HvitRute {
         if(fra != null) {
             System.out.println(koord);
         } else {
-            System.out.println("* Du gikk direkte til aapningen " + koord);
+            System.out.println("*Du gikk direkte til aapningen " + koord);
         }
     }
 

@@ -1,10 +1,12 @@
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
-
 class Labyrint {
     private int antRad, antKol;
     private Rute[][] ruter;
+    private List<Aapning> aapninger = new ArrayList<>();
 
     Labyrint(String filnavn) {
         Scanner sc = lesFil(filnavn);
@@ -92,7 +94,9 @@ class Labyrint {
             if(radArr[kol].equals("#")) {
                 ruter[rad][kol] = new SortRute(rad, kol, this);
             } else if(radArr[kol].equals(".") && ruteErLangsKanten) {
-                ruter[rad][kol] = new Aapning(rad, kol, this);
+                Aapning aapning = new Aapning(rad, kol, this);
+                ruter[rad][kol] = aapning;
+                aapninger.add(aapning);
             } else if(radArr[kol].equals(".")) {
                 ruter[rad][kol] = new HvitRute(rad, kol, this);
             } else {
@@ -113,11 +117,21 @@ class Labyrint {
     }
 
     protected Rute hentRute(int rad, int kol) {
-        if(rad < antRad || rad >= antRad || kol < antKol || kol >= antKol) {
+        if(rad < 0 || rad >= antRad || kol < 0 || kol >= antKol) {
             return null;
         }
         return ruter[rad][kol];
     }
+
+    // protected String hentAlternativeAapninger(int rad, int kol) {
+    //     String strAapninger = "";
+    //     for(Aapning aapning : aapninger) {
+    //         if(aapning.rad != rad && aapning.kol != kol) {
+    //             strAapninger += "(" + aapning.rad + ", " + aapning.kol + ") ";
+    //         }
+    //     }
+    //     return strAapninger;
+    // }
 
     @Override
     public String toString() {

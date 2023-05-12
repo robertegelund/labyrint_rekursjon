@@ -1,5 +1,5 @@
 abstract class Rute {
-    private Labyrint lab;
+    protected Labyrint lab;
     protected int rad, kol;
     protected Rute nord, soer, vest, oest;
 

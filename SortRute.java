@@ -7,7 +7,7 @@ class SortRute extends Rute {
     @Override
     protected void finn(Rute fra) {
         if(fra == null) {
-            System.out.println("* Du kan ikke starte i en sort rute.");
+            System.out.println("*Du kan ikke starte i en sort rute.");
         }
     }
 
