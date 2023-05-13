@@ -1,3 +1,6 @@
+import java.util.List;
+import java.util.ArrayList;
+
 class HvitRute extends Rute {
     
     HvitRute(int rad, int kol, Labyrint lab) {
@@ -5,13 +8,14 @@ class HvitRute extends Rute {
     }
 
     @Override
-    protected void finn(Rute fra) {
+    protected void finn(Rute fra, List<Rute> utvei) {
         /* 
             Naboen til en hvit rute er aldri null, hvis ruta ikke er en aapning. 
             Ergo vil fra == null gjoere at alle veier sjekkes, siden en nabo != null.
         */
-        if(fra != nord) nord.finn(this); if(fra != oest) oest.finn(this);
-        if(fra != soer) soer.finn(this); if(fra != vest) vest.finn(this);
+        utvei = new ArrayList<>(utvei); utvei.add(this);
+        if(fra != nord) nord.finn(this, utvei); if(fra != oest) oest.finn(this, utvei);
+        if(fra != soer) soer.finn(this, utvei); if(fra != vest) vest.finn(this, utvei);
     }
 
     @Override

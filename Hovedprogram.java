@@ -34,6 +34,8 @@ class Hovedprogram {
             }
             System.out.println("\nAapning(er): ");        
             lab.finnUtVeiFra(radInput, kolInput);
+            System.out.println(lab);
+            lab.printKortesteUtvei();
             System.out.println("\nSkriv inn koordinatene <rad> <kolonne> til ruta du vil finne aapning fra (-1 for aa avslutte):");
             nesteInput = sc.nextLine();
         }

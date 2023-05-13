@@ -1,14 +1,23 @@
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.InputMismatchException;
+import java.util.List;
 import java.util.Scanner;
 class Labyrint {
     private int antRad, antKol;
     private Rute[][] ruter;
+    private List<List<Rute>> utveier = new ArrayList<>();
 
     Labyrint(String filnavn) {
         Scanner sc = lesFil(filnavn);
         lagRutearray(sc);
-        lagLabyrint(sc);
+        try {
+            lagLabyrint(sc);
+        } catch(InputMismatchException e) {
+            System.err.println(e.getMessage());
+            System.exit(1);
+        }
         leggTilNaboer();
         System.out.println("\nSlik ser labyrinten ut:\n" + this);
     }
@@ -16,10 +25,25 @@ class Labyrint {
     public void finnUtVeiFra(int rad, int kol) {
         Rute rute = hentRute(rad, kol);
         if(rute != null) {
-            rute.finn(null);
+            rute.finn(null, new ArrayList<Rute>());
         } else {
             System.out.println("Du kan ikke starte i en rute som er utenfor labyrinten.");
         }
+    }
+
+    public void leggTilUtvei(List<Rute> utvei) {
+        utveier.add(utvei);
+    }
+
+    public int hentUtveierLengde() {
+        return utveier.size();
+    }
+
+    public void printKortesteUtvei() {
+        utveier.sort( (utveiA, utveiB) -> utveiA.size() - utveiB.size());
+        System.out.println("\nKorteste utvei fra koordinatene du skrev inn: ");
+        utveier.get(0).forEach( item -> System.out.print( "(" + item.rad + ", " + item.kol + ") -> "));
+        System.out.println();
     }
 
     private Scanner lesFil(String filnavn) {
@@ -39,17 +63,15 @@ class Labyrint {
     private void lagRutearray(Scanner sc) {
         antRad = sc.nextInt(); antKol = sc.nextInt();
         ruter = new Rute[antRad][antKol];
-        //Hopper til neste linje
         sc.nextLine();
     }
 
-    private String formaterRad(int radNr, Scanner sc) {
-        //Sjekker om det finnes flere rader enn oppgitt i filen
+    private String formaterRad(int radNr, Scanner sc) throws InputMismatchException {
+        //Kaster unntak om det finnes flere rader enn oppgitt i filen
         if(radNr >= antRad) {
-            System.out.println(
+            throw new InputMismatchException(
                 "\n[ERROR] Filen har flere rader enn oppgitt i filen. Programmet avsluttes.\n"
             );
-            System.exit(1);
         }
 
         String rad = sc.nextLine();
@@ -59,11 +81,10 @@ class Labyrint {
 
         //Sjekker om det finnes flere eller færre kolonner enn oppgitt i filen
         if(rad.length() > antKol || rad.length() < antKol) {
-            System.out.println(
+            throw new InputMismatchException(
                 "\n[ERROR] Det finnes et annet antall kolonner enn oppgitt i filen. " + 
                 "Programmet avsluttes.\n"
             );
-            System.exit(1);
         }
         
         //Ignorerer eventuelle mellomrom mellom tegnene
@@ -82,7 +103,7 @@ class Labyrint {
         sc.close();
     }
 
-    private void leggTilRute(int rad, String[] radArr) {
+    private void leggTilRute(int rad, String[] radArr) throws InputMismatchException {
         for(int kol = 0; kol < antKol; kol++) {
             boolean ruteErLangsKanten = false;
             if( (rad == 0) || (rad == antRad-1) || (kol == 0) || (kol == antKol-1) ) {
@@ -95,10 +116,9 @@ class Labyrint {
             } else if(radArr[kol].equals(".")) {
                 ruter[rad][kol] = new HvitRute(rad, kol, this);
             } else {
-                System.out.println(
+                throw new InputMismatchException(
                     "\n[ERROR] Det finnes andre tegn enn . og #. Programmet avsluttes.\n"
                 );
-                System.exit(1);
             }
         }
     }

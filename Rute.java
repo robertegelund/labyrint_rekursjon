@@ -1,3 +1,5 @@
+import java.util.List;
+
 abstract class Rute {
     protected Labyrint lab;
     protected int rad, kol;
@@ -15,6 +17,6 @@ abstract class Rute {
         oest = lab.hentRute(rad, kol+1);
     }
 
-    protected abstract void finn(Rute fra);
+    protected abstract void finn(Rute fra, List<Rute> utvei);
     
 }
