@@ -128,6 +128,7 @@ class Labyrint {
     }
 
     public void printKortesteUtvei() {
+        if(utveierFraOppgittStart.size() == 0) return;
         utveierFraOppgittStart.sort( (utveiA, utveiB) -> utveiA.size() - utveiB.size());
         System.out.println("\nKorteste utvei fra koordinatene du skrev inn: ");
         List<Rute> kortesteUtvei = utveierFraOppgittStart.get(0);
