@@ -25,7 +25,7 @@ class Hovedprogram {
                 kolInput = Integer.parseInt(nesteInputArr[1]);
             } catch(NumberFormatException numberException) {
                 if(nesteInput.length() != 0) {
-                    System.out.println("Du skrev inn bokstav(er), men kan kun skrive inn tall. Proev igjen: ");
+                    System.out.println("Du kan kun skrive inn tall (2 stk.) med mellomrom mellom. Proev igjen: ");
                 }
                 nesteInput = sc.nextLine(); continue;
             } catch(ArrayIndexOutOfBoundsException indexException) {
