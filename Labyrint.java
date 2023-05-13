@@ -7,7 +7,7 @@ import java.util.Scanner;
 class Labyrint {
     private int antRad, antKol;
     private Rute[][] ruter;
-    private List<List<Rute>> utveier = new ArrayList<>();
+    private List<List<Rute>> utveierFraOppgittStart = new ArrayList<>();
 
     Labyrint(String filnavn) {
         Scanner sc = lesFil(filnavn);
@@ -32,18 +32,7 @@ class Labyrint {
     }
 
     public void leggTilUtvei(List<Rute> utvei) {
-        utveier.add(utvei);
-    }
-
-    public int hentUtveierLengde() {
-        return utveier.size();
-    }
-
-    public void printKortesteUtvei() {
-        utveier.sort( (utveiA, utveiB) -> utveiA.size() - utveiB.size());
-        System.out.println("\nKorteste utvei fra koordinatene du skrev inn: ");
-        utveier.get(0).forEach( item -> System.out.print( "(" + item.rad + ", " + item.kol + ") -> "));
-        System.out.println();
+        utveierFraOppgittStart.add(utvei);
     }
 
     private Scanner lesFil(String filnavn) {
@@ -138,13 +127,30 @@ class Labyrint {
         }
     }
 
+    public void printKortesteUtvei() {
+        utveierFraOppgittStart.sort( (utveiA, utveiB) -> utveiA.size() - utveiB.size());
+        System.out.println("\nKorteste utvei fra koordinatene du skrev inn: ");
+        List<Rute> kortesteUtvei = utveierFraOppgittStart.get(0);
+        kortesteUtvei.forEach( item -> {
+            System.out.print( "(" + item.rad + ", " + item.kol + ")");
+            if( kortesteUtvei.indexOf(item) != kortesteUtvei.size()-1) System.out.print(" -> ");
+        });
+        System.out.println(); System.out.print(this);
+        utveierFraOppgittStart = new ArrayList<>();
+    }
+
     @Override
     public String toString() {
         String utskrift = "\n";
         for(int rad = 0; rad < antRad; rad++) {
             String radstreng = "";
             for(int kol = 0; kol < antKol; kol++) {
-                radstreng += ruter[rad][kol];
+                Rute rute = ruter[rad][kol];
+                if(utveierFraOppgittStart.size() != 0 && utveierFraOppgittStart.get(0).contains(rute)) {
+                    radstreng += "O";
+                } else {
+                    radstreng += ruter[rad][kol];
+                }
             }
             utskrift += radstreng + "\n";
         }
