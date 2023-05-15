@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-class Hovedprogram {
+class Oblig7 {
     private static Labyrint lab;
     public static void main(String[] args) {
         try {
