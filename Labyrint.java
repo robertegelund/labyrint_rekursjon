@@ -11,8 +11,8 @@ class Labyrint {
 
     Labyrint(String filnavn) {
         Scanner sc = lesFil(filnavn);
-        lagRutearray(sc);
         try {
+            lagRutearray(sc);
             lagLabyrint(sc);
         } catch(InputMismatchException e) {
             System.err.println(e.getMessage());
@@ -49,10 +49,17 @@ class Labyrint {
         return sc;
     }
 
-    private void lagRutearray(Scanner sc) {
-        antRad = sc.nextInt(); antKol = sc.nextInt();
+    private void lagRutearray(Scanner sc) throws InputMismatchException {
+        //Kaster unntak om foerste linje ikke har to positive heltall (antall rader og kolonner)
+        if(sc.hasNextInt()) antRad = sc.nextInt();
+        if(sc.hasNextInt()) antKol = sc.nextInt();
+        if(antRad <= 0 || antKol <= 0) {
+            throw new InputMismatchException(
+                "\n[ERROR] Foerste linje i filen maa inneholde antall rader og kolonner. Programmet avsluttes.\n"
+            );
+        }
         ruter = new Rute[antRad][antKol];
-        sc.nextLine();
+        if(sc.hasNextLine()) sc.nextLine();
     }
 
     private String formaterRad(int radNr, String rad) throws InputMismatchException {
