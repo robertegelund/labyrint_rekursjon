@@ -7,7 +7,8 @@ import java.util.Scanner;
 class Labyrint {
     private int antRad, antKol;
     private Rute[][] ruter;
-    private List<List<Rute>> utveierFraOppgittStart = new ArrayList<>();
+    //Bare den korteste utveien tas vare paa; ved lik lengde beholdes den som ble funnet foerst
+    private List<Rute> kortesteUtvei = null;
 
     Labyrint(String filnavn) {
         Scanner sc = lesFil(filnavn);
@@ -32,7 +33,7 @@ class Labyrint {
     }
 
     public void leggTilUtvei(List<Rute> utvei) {
-        utveierFraOppgittStart.add(utvei);
+        if(kortesteUtvei == null || utvei.size() < kortesteUtvei.size()) kortesteUtvei = utvei;
     }
 
     private Scanner lesFil(String filnavn) {
@@ -139,16 +140,14 @@ class Labyrint {
     }
 
     public void printKortesteUtvei() {
-        if(utveierFraOppgittStart.size() == 0) return;
-        utveierFraOppgittStart.sort( (utveiA, utveiB) -> utveiA.size() - utveiB.size());
+        if(kortesteUtvei == null) return;
         System.out.println("\nKorteste utvei fra koordinatene du skrev inn: ");
-        List<Rute> kortesteUtvei = utveierFraOppgittStart.get(0);
         kortesteUtvei.forEach( item -> {
             System.out.print( "(" + item.rad + ", " + item.kol + ")");
             if( kortesteUtvei.indexOf(item) != kortesteUtvei.size()-1) System.out.print(" -> ");
         });
         System.out.println(); System.out.print(this);
-        utveierFraOppgittStart = new ArrayList<>();
+        kortesteUtvei = null;
     }
 
     @Override
@@ -158,7 +157,7 @@ class Labyrint {
             String radstreng = "";
             for(int kol = 0; kol < antKol; kol++) {
                 Rute rute = ruter[rad][kol];
-                if(utveierFraOppgittStart.size() != 0 && utveierFraOppgittStart.get(0).contains(rute)) {
+                if(kortesteUtvei != null && kortesteUtvei.contains(rute)) {
                     radstreng += "O";
                 } else {
                     radstreng += ruter[rad][kol];
