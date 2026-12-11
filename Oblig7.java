@@ -28,7 +28,7 @@ class Oblig7 {
                 System.out.println("Du kan kun skrive inn tall (2 stk.) med mellomrom mellom. Proev igjen: ");
                 continue;
             } catch(ArrayIndexOutOfBoundsException indexException) {
-                System.out.println("Du maa skrive inn <rad> <kollone>. Husk mellomrom. Proev igjen: ");
+                System.out.println("Du maa skrive inn <rad> <kolonne>. Husk mellomrom. Proev igjen: ");
                 continue;
             }
             System.out.println("\nAapning(er): ");        
