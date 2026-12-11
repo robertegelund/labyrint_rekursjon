@@ -7,12 +7,13 @@ import java.util.Scanner;
 class Labyrint {
     private int antRad, antKol;
     private Rute[][] ruter;
-    private List<List<Rute>> utveierFraOppgittStart = new ArrayList<>();
+    //Bare den korteste utveien tas vare paa; ved lik lengde beholdes den som ble funnet foerst
+    private List<Rute> kortesteUtvei = null;
 
     Labyrint(String filnavn) {
         Scanner sc = lesFil(filnavn);
-        lagRutearray(sc);
         try {
+            lagRutearray(sc);
             lagLabyrint(sc);
         } catch(InputMismatchException e) {
             System.err.println(e.getMessage());
@@ -32,7 +33,7 @@ class Labyrint {
     }
 
     public void leggTilUtvei(List<Rute> utvei) {
-        utveierFraOppgittStart.add(utvei);
+        if(kortesteUtvei == null || utvei.size() < kortesteUtvei.size()) kortesteUtvei = utvei;
     }
 
     private Scanner lesFil(String filnavn) {
@@ -49,13 +50,20 @@ class Labyrint {
         return sc;
     }
 
-    private void lagRutearray(Scanner sc) {
-        antRad = sc.nextInt(); antKol = sc.nextInt();
+    private void lagRutearray(Scanner sc) throws InputMismatchException {
+        //Kaster unntak om foerste linje ikke har to positive heltall (antall rader og kolonner)
+        if(sc.hasNextInt()) antRad = sc.nextInt();
+        if(sc.hasNextInt()) antKol = sc.nextInt();
+        if(antRad <= 0 || antKol <= 0) {
+            throw new InputMismatchException(
+                "\n[ERROR] Foerste linje i filen maa inneholde antall rader og kolonner. Programmet avsluttes.\n"
+            );
+        }
         ruter = new Rute[antRad][antKol];
-        sc.nextLine();
+        if(sc.hasNextLine()) sc.nextLine();
     }
 
-    private String formaterRad(int radNr, Scanner sc) throws InputMismatchException {
+    private String formaterRad(int radNr, String rad) throws InputMismatchException {
         //Kaster unntak om det finnes flere rader enn oppgitt i filen
         if(radNr >= antRad) {
             throw new InputMismatchException(
@@ -63,21 +71,16 @@ class Labyrint {
             );
         }
 
-        String rad = sc.nextLine();
-
-        //Ignorerer blanke linjer
-        while(rad.length() == 0) rad = sc.nextLine();
+        //Ignorerer eventuelle mellomrom mellom tegnene
+        rad = rad.replace(" ", "");
 
         //Sjekker om det finnes flere eller færre kolonner enn oppgitt i filen
-        if(rad.length() > antKol || rad.length() < antKol) {
+        if(rad.length() != antKol) {
             throw new InputMismatchException(
                 "\n[ERROR] Det finnes et annet antall kolonner enn oppgitt i filen. " + 
                 "Programmet avsluttes.\n"
             );
         }
-        
-        //Ignorerer eventuelle mellomrom mellom tegnene
-        rad = rad.replace(" ", "");
 
         return rad;
     }
@@ -85,11 +88,20 @@ class Labyrint {
     private void lagLabyrint(Scanner sc) {
         int radNr = 0;
         while(sc.hasNextLine()) {
-            String rad = formaterRad(radNr, sc);
-            leggTilRute(radNr, rad.split(""));
+            String rad = sc.nextLine();
+            //Ignorerer blanke linjer
+            if(rad.trim().isEmpty()) continue;
+            leggTilRute(radNr, formaterRad(radNr, rad).split(""));
             radNr++;
         }
         sc.close();
+
+        //Kaster unntak om det finnes faerre rader enn oppgitt i filen
+        if(radNr < antRad) {
+            throw new InputMismatchException(
+                "\n[ERROR] Filen har faerre rader enn oppgitt i filen. Programmet avsluttes.\n"
+            );
+        }
     }
 
     private void leggTilRute(int rad, String[] radArr) throws InputMismatchException {
@@ -128,16 +140,14 @@ class Labyrint {
     }
 
     public void printKortesteUtvei() {
-        if(utveierFraOppgittStart.size() == 0) return;
-        utveierFraOppgittStart.sort( (utveiA, utveiB) -> utveiA.size() - utveiB.size());
+        if(kortesteUtvei == null) return;
         System.out.println("\nKorteste utvei fra koordinatene du skrev inn: ");
-        List<Rute> kortesteUtvei = utveierFraOppgittStart.get(0);
         kortesteUtvei.forEach( item -> {
             System.out.print( "(" + item.rad + ", " + item.kol + ")");
             if( kortesteUtvei.indexOf(item) != kortesteUtvei.size()-1) System.out.print(" -> ");
         });
         System.out.println(); System.out.print(this);
-        utveierFraOppgittStart = new ArrayList<>();
+        kortesteUtvei = null;
     }
 
     @Override
@@ -147,7 +157,7 @@ class Labyrint {
             String radstreng = "";
             for(int kol = 0; kol < antKol; kol++) {
                 Rute rute = ruter[rad][kol];
-                if(utveierFraOppgittStart.size() != 0 && utveierFraOppgittStart.get(0).contains(rute)) {
+                if(kortesteUtvei != null && kortesteUtvei.contains(rute)) {
                     radstreng += "O";
                 } else {
                     radstreng += ruter[rad][kol];

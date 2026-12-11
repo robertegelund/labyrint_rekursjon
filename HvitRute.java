@@ -1,7 +1,7 @@
 import java.util.List;
-import java.util.ArrayList;
 
 class HvitRute extends Rute {
+    private boolean paaUtvei = false;
     
     HvitRute(int rad, int kol, Labyrint lab) {
         super(rad, kol, lab);
@@ -13,9 +13,13 @@ class HvitRute extends Rute {
             Naboen til en hvit rute er aldri null, hvis ruta ikke er en aapning. 
             Ergo vil fra == null gjoere at alle veier sjekkes, siden en nabo != null.
         */
-        utvei = new ArrayList<>(utvei); utvei.add(this);
+        //Stopper hvis ruta allerede er besoekt paa denne veien, ellers gaar sykliske labyrinter i uendelig rekursjon
+        if(paaUtvei) return;
+        //Samme liste deles av hele soeket: legg til ruta, let videre, og ta den bort igjen (tilbakesporing)
+        paaUtvei = true; utvei.add(this);
         if(fra != nord) nord.finn(this, utvei); if(fra != oest) oest.finn(this, utvei);
         if(fra != soer) soer.finn(this, utvei); if(fra != vest) vest.finn(this, utvei);
+        utvei.remove(utvei.size() - 1); paaUtvei = false;
     }
 
     @Override
