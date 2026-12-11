@@ -55,7 +55,7 @@ class Labyrint {
         sc.nextLine();
     }
 
-    private String formaterRad(int radNr, Scanner sc) throws InputMismatchException {
+    private String formaterRad(int radNr, String rad) throws InputMismatchException {
         //Kaster unntak om det finnes flere rader enn oppgitt i filen
         if(radNr >= antRad) {
             throw new InputMismatchException(
@@ -63,21 +63,16 @@ class Labyrint {
             );
         }
 
-        String rad = sc.nextLine();
-
-        //Ignorerer blanke linjer
-        while(rad.length() == 0) rad = sc.nextLine();
+        //Ignorerer eventuelle mellomrom mellom tegnene
+        rad = rad.replace(" ", "");
 
         //Sjekker om det finnes flere eller færre kolonner enn oppgitt i filen
-        if(rad.length() > antKol || rad.length() < antKol) {
+        if(rad.length() != antKol) {
             throw new InputMismatchException(
                 "\n[ERROR] Det finnes et annet antall kolonner enn oppgitt i filen. " + 
                 "Programmet avsluttes.\n"
             );
         }
-        
-        //Ignorerer eventuelle mellomrom mellom tegnene
-        rad = rad.replace(" ", "");
 
         return rad;
     }
@@ -85,11 +80,20 @@ class Labyrint {
     private void lagLabyrint(Scanner sc) {
         int radNr = 0;
         while(sc.hasNextLine()) {
-            String rad = formaterRad(radNr, sc);
-            leggTilRute(radNr, rad.split(""));
+            String rad = sc.nextLine();
+            //Ignorerer blanke linjer
+            if(rad.trim().isEmpty()) continue;
+            leggTilRute(radNr, formaterRad(radNr, rad).split(""));
             radNr++;
         }
         sc.close();
+
+        //Kaster unntak om det finnes faerre rader enn oppgitt i filen
+        if(radNr < antRad) {
+            throw new InputMismatchException(
+                "\n[ERROR] Filen har faerre rader enn oppgitt i filen. Programmet avsluttes.\n"
+            );
+        }
     }
 
     private void leggTilRute(int rad, String[] radArr) throws InputMismatchException {
